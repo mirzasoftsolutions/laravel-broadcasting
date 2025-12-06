@@ -65,9 +65,9 @@ A simple HTML+JavaScript client:
 
 ---
 
-<!-- ## 🛠 Installation & Setup
+##  Installation & Setup
 
 ### 1. Clone the project
 ```bash
-git clone https://github.com/YOUR_USERNAME/YOUR_REPO.git
-cd YOUR_REPO -->
+git clone https://github.com/mirzasoftsolutions/laravel-broadcasting.git
+# cd YOUR_REPO
