@@ -4,13 +4,84 @@
     <meta charset="utf-8">
     <title>Laravel Reverb — Native WebSocket Client</title>
     <style>
-        body { font-family: sans-serif; padding: 20px; }
-        #messages { border:1px solid #ddd; padding:10px; height:300px; width:600px; overflow:auto; }
-        .msg { margin-bottom:8px; padding:6px; border-radius:4px; background:#f7f7f7; }
+        #sendForm {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    margin-top: 12px;
+}
+#chatbox{
+    width: 500px;
+    margin: auto;
+    font-family: Arial, sans-serif;
+}
+#sendForm input[type="number"] {
+    width: 80px;
+    padding: 10px 14px;
+    border: 1px solid #ccc;
+    border-radius: 20px;
+    font-size: 14px;
+    outline: none;
+    transition: 0.25s border, 0.25s box-shadow, 0.25s background;
+   
+}
+
+#sendForm input[type="text"] {
+    flex: 1; /* makes message box stretch like a chat */
+     padding: 10px 14px;
+    border: 1px solid #ccc;
+    border-radius: 20px;
+    font-size: 14px;
+    outline: none;
+    transition: 0.25s border, 0.25s box-shadow, 0.25s background;
+}
+
+#sendForm input:focus {
+    border-color: #4A90E2;
+    box-shadow: 0 0 4px rgba(74, 144, 226, .4);
+    background: #fff;
+}
+
+/* SEND BUTTON */
+#sendForm button {
+    padding: 10px 18px;
+    border: none;
+    border-radius: 20px;
+    background: #4A90E2;
+    color: white;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.25s background, 0.25s transform;
+}
+
+#sendForm button:hover {
+    background: #357ABD;
+    transform: translateY(-1px);
+}
+
+#sendForm button:active {
+    transform: translateY(0);
+}
+
+/* CHAT MESSAGES STYLING */
+.msg {
+    background: #eaf3ff;
+    border-left: 4px solid #4A90E2;
+    padding: 8px 10px;
+    border-radius: 6px;
+    margin-bottom: 10px;
+    animation: fadein 0.2s ease-in;
+}
+
+@keyframes fadein {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+}
     </style>
 </head>
 <body>
-    <h2>Realtime Messages (Native WebSocket)</h2>
+    <div id="chatbox">
+        <h2>Realtime Messages (Native WebSocket)</h2>
 
     <div id="messages"></div>
 
@@ -19,6 +90,7 @@
         <input id="message" type="text" placeholder="message" required style="width:360px" />
         <button type="submit">Send</button>
     </form>
+    </div>
 
 <script>
 (function() {
